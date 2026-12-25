@@ -15,3 +15,6 @@ dialog{width:min(790px,96%);border:none;border-radius:18px;padding:24px;color:in
 #hint,#status{font-size:13px;margin:10px 0}#status{min-height:1.5em;color:var(--ink);margin-bottom:0}footer a{margin-left:auto}
 @media(max-width:520px){main{margin:24px auto}.hero{gap:18px}dialog{padding:15px}button,a{font-size:13px;padding:10px 8px}.actions{padding:5px 12px 14px}textarea{height:30vh}}
 article[hidden]{display:none}canvas{object-fit:contain}
+
+.credit{margin-left:auto;font-size:13px;text-align:right;color:white}.credit span{display:block;color:#bce0de;font-size:12px}.terms{font-size:13px;margin-bottom:12px;padding:10px;background:#eff5f5;border-radius:8px}
+@media(max-width:550px){.credit{order:3;width:100%;text-align:left}}

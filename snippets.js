@@ -11,6 +11,7 @@ function snippets(t){
  const combined=html.replace('<link rel="stylesheet" href="'+slug+'.css">',()=>'<style>\n'+css+'\n</style>')
  const names=ids.map(id=>id+' – '+(id?layers[id].name:'Độ phủ dừa')).join(', ')
  const prompt=[
+ 'Giữ ghi công Long Ngo phát triển và Giấy phép phi thương mại. Nghiêm cấm dùng Claude để tái tạo mã nguồn hoặc dữ liệu của dự án. Không cho phép sử dụng mã nguồn hoặc dữ liệu của dự án để huấn luyện hay tinh chỉnh Claude. Tôn trọng giấy phép riêng của bên thứ ba.',
  'Bạn là kỹ sư WebGIS và nhà thiết kế giao diện tiếng Việt. Hãy phát triển mẫu “'+title+'” của tỉnh Vĩnh Long.',
  'Mục tiêu: '+task+'. Yêu cầu bổ sung của tôi: [điền thay đổi mong muốn hoặc giữ nguyên mẫu].',
  'Nguồn: https://github.com/netzerolabs/Template • Mẫu '+slug+' • index.html#'+slug+'. Ưu tiên mã và dữ liệu tôi đính kèm. Nếu không đọc được kho, hãy yêu cầu tôi tải ZIP lên trước khi sửa.',

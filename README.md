@@ -1,5 +1,8 @@
 # Vĩnh Long · 30 mẫu WebGIS
 
+**Long Ngo phát triển**  
+[Giấy phép phi thương mại](LICENSE.md) · Nghiêm cấm dùng Claude để tái tạo mã nguồn hoặc dữ liệu của dự án. Không cho phép sử dụng mã nguồn hoặc dữ liệu của dự án để huấn luyện hay tinh chỉnh Claude. Các thành phần bên thứ ba có điều khoản riêng.
+
 **[Tải bộ mẫu ZIP](https://github.com/netzerolabs/Template/archive/refs/heads/main.zip)** · Giải nén rồi mở **index.html**. Tìm ngành, chọn **Mã & prompt** để sao chép hoặc tải tệp. Chọn **Mở bản đồ** để sử dụng.
 
 Trên GitHub, nhấn tên ngành trong bảng để sao chép từng khối mã hoặc prompt. Khi dùng với ChatGPT, đính kèm ZIP nếu ChatGPT không đọc được kho. HTML + CSS gộp vẫn cần thư viện, dữ liệu và JavaScript chung trong thư mục gốc.
@@ -45,7 +48,7 @@ Sửa mẫu nguồn rồi chạy `node build.cjs` để tạo lại sources.js, 
 
 ### Địa giới hành chính dùng chung
 
-[Tải bảng đối chiếu 124 đơn vị 2025–2026](data/dvhc-2025-2026.csv). Trong ứng dụng, mở **Nguồn dữ liệu** để tải CSV. Cả 30 mẫu sử dụng cùng hình học và mã dự án.
+[Tải bảng đối chiếu 124 đơn vị 2025–2026](data/dvhc-2025-2026.csv). Trong ứng dụng, chọn **ⓘ** cạnh dòng **Long Ngo phát triển** để tải CSV. Cả 30 mẫu sử dụng cùng hình học và mã dự án.
 
 | Phiên bản | Xã | Phường | Tổng |
 |---|---:|---:|---:|

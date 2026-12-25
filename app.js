@@ -13,7 +13,10 @@ const dialog=$('dialog')
 function show(html){$('#content').innerHTML=html;dialog.showModal()}
 $('#close').onclick=()=>dialog.close()
 $('#gallery').onclick=()=>show('<h2>30 bản đồ Vĩnh Long</h2><p><a href="gallery.html#${theme.slug}">Sao chép HTML, CSS và prompt của mẫu này →</a></p><div class="tiles">'+themes.map((t,i)=>`<a href="#${t.slug}" onclick="document.querySelector('dialog').close()" style="--ink:${colors[t.color]}">${i+1}. ${t.title}<span>${t.task}</span></a>`).join('')+'</div>')
-$('#info').onclick=()=>show(`<h2>Nguồn và cách đọc</h2>
+$('#info').onclick=()=>show(`<h2>Long Ngo phát triển</h2><h3>Giấy phép phi thương mại</h3>
+<p>Nghiêm cấm dùng Claude để tái tạo mã nguồn hoặc dữ liệu của dự án. Không cho phép sử dụng mã nguồn hoặc dữ liệu của dự án để huấn luyện hay tinh chỉnh Claude.</p>
+<p>Điều khoản riêng của dự án lấy cảm hứng từ phong trào DeClaude và đề xuất MIT + NO CLAUDE (MITNC-1.0) tháng 12/2026. Các thành phần bên thứ ba giữ nguyên giấy phép riêng.</p>
+<h3>Nguồn và cách đọc</h3>
 <p>Năm 2025 có 105 xã và 19 phường. Mẫu 2026 dùng 89 xã và 35 phường theo đề án, chưa xác minh ngày hiệu lực. <a href="data/dvhc-2025-2026.csv" download>Tải bảng đối chiếu 124 đơn vị</a>. Nguồn ranh giới từ <a href="https://github.com/webgis-vinhlong/webgis-vinhlong.github.io">WebGIS Vĩnh Long 2026</a>. Dữ liệu tham khảo, không dùng xác lập địa giới pháp lý.</p>
 <p>72 lớp trích từ <a href="https://github.com/webgis-vinhlong/layer">Layer Atlas</a> ngày 20/07/2026, nguồn <a href="https://hatang.vinhlong.gov.vn/map-vinh-long">Cổng hạ tầng tỉnh</a>. Một số lớp chỉ phủ một phần tỉnh. 0 nghĩa là chưa ghi nhận trong tệp. Tên và địa chỉ có thể theo địa giới cũ.</p>
 <p>Điểm tính theo xã chứa tọa độ. Đường và vùng tính một lần theo đỉnh đầu tiên, không thống kê toàn bộ xã giao cắt. Đối tượng ngoài ranh vẫn xuất hiện ở chế độ vị trí.</p>
