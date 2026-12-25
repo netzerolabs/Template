@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict')
 const read=p=>fs.readFileSync(p,'utf8')
-const source={html:read('index.html').replace(/<script>if\(!location.hash\).*?<\/script>\n/,''),css:read('style.css'),colors:vm.runInNewContext(read('app.js').match(/const colors=(.*)/)[1])}
+const source={html:read('index.html').replace(/\?v=[a-f0-9]+/g,'').replace(/<script>if\(!location.hash\).*?<\/script>\n/,''),css:read('style.css'),colors:vm.runInNewContext(read('app.js').match(/const colors=(.*)/)[1])}
 fs.writeFileSync('sources.js','const source='+JSON.stringify(source)+'\n')
 const {themes,snippets}=vm.runInNewContext(['themes.js','data/layers.js','snippets.js'].map(read).join(';\n')+';({themes,snippets})',{source})
 fs.mkdirSync('mau',{recursive:true})
