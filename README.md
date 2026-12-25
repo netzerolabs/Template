@@ -43,6 +43,23 @@ Sửa mẫu nguồn rồi chạy `node build.cjs` để tạo lại sources.js, 
 
 ## Sử dụng
 
+### Địa giới hành chính dùng chung
+
+[Tải bảng đối chiếu 124 đơn vị 2025–2026](data/dvhc-2025-2026.csv). Trong ứng dụng, mở **Nguồn dữ liệu** để tải CSV. Cả 30 mẫu sử dụng cùng hình học và mã dự án.
+
+| Phiên bản | Xã | Phường | Tổng |
+|---|---:|---:|---:|
+| 2025 · Nghị quyết 1687/NQ-UBTVQH15 | 105 | 19 | 124 |
+| 2026 · Đề án 16 phường, mặc định trong dự án | 89 | 35 | 124 |
+
+[Đợt sắp xếp 2025](https://portal.vinhlong.gov.vn/portal/wpskhcn/sokhcn/page/xemtin.cpx?item=6860eb841a3f9b12b72eb133) giảm 230 đơn vị, gồm 195 xã, 26 thị trấn và 9 phường. Bảng người dùng cung cấp lưu các đơn vị sau sắp xếp. Dân số và diện tích dùng chung cho hai mốc, không phải số đo dân số mới năm 2026. Đã giữ độ chính xác diện tích đến ba chữ số thập phân.
+
+[Đề án 2026](https://suckhoedoisong.vn/chinh-phu-thong-qua-de-an-thanh-lap-16-phuong-thuoc-tinh-vinh-long-169261201171929742.htm) giữ nguyên địa giới và dân số của 16 xã. Trà Ôn, Long Hồ, Tân Quới, Tam Bình, Mỏ Cày, Bình Đại, Phú Túc, Tiên Thủy, Tân Thủy, Càng Long, Ba Tri, Tiểu Cần, Hùng Hòa, Tân Hòa và Tập Ngãi giữ tên. Xã Trung Thành thành phường Vũng Liêm, mã dự án 29659. Chưa xác minh ngày hiệu lực tại thời điểm đối chiếu 25/12/2026, nên trường effectiveDate để trống.
+
+Trong data/admin.js, administrativeHistory lưu thông tin phiên bản. Mỗi đơn vị có id, name (mặc định 2026), name2025, sourceOrder, merger2025, change2026, area (km²) và pop (người). Dùng id để nối lớp, giữ nguyên tên theo từng mốc. Lục Sỹ Thành và Lục Sĩ Thành là biến thể chính tả cùng đơn vị. Khi cập nhật, giữ lịch sử và đối chiếu CSV trước khi chạy node check.cjs.
+
+### Tra cứu
+
 - Chọn lớp, tra theo tên cũ, tên mới hoặc mã đơn vị. Chọn hàng để phóng tới địa bàn và xem thông tin. Chọn đối tượng trong cửa sổ chi tiết để mở vị trí.
 - Đổi giữa vị trí và thống kê theo xã. Màu đậm hơn biểu thị giá trị cao hơn. Ngưỡng tự đổi theo lớp, không so sánh màu giữa hai lớp khác nhau. Nút CSV tải các dòng khớp ô tìm kiếm.
 - Lớp độ phủ dừa cho phép chọn một trong năm kỳ độc lập. Đơn vị là % diện tích tự nhiên. Cửa sổ chi tiết có số ha. Không cộng tháng 12 với cả năm.

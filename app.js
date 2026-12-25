@@ -1,5 +1,5 @@
 
-const $=q=>document.querySelector(q), fmt=n=>n.toLocaleString('vi-VN',{maximumFractionDigits:2})
+const $=q=>document.querySelector(q), fmt=n=>n.toLocaleString('vi-VN',{maximumFractionDigits:3})
 const colors=['#096a8a','#087458','#a54e12','#2157a2','#7144a1','#ad3559']
 const theme=themes.find(t=>t.slug===location.hash.slice(1))||themes.find(t=>t.slug===document.documentElement.dataset?.theme)||themes[0], accent=colors[theme.color]
 window.onhashchange=()=>location.reload()
@@ -14,7 +14,7 @@ function show(html){$('#content').innerHTML=html;dialog.showModal()}
 $('#close').onclick=()=>dialog.close()
 $('#gallery').onclick=()=>show('<h2>30 bản đồ Vĩnh Long</h2><p><a href="gallery.html#${theme.slug}">Sao chép HTML, CSS và prompt của mẫu này →</a></p><div class="tiles">'+themes.map((t,i)=>`<a href="#${t.slug}" onclick="document.querySelector('dialog').close()" style="--ink:${colors[t.color]}">${i+1}. ${t.title}<span>${t.task}</span></a>`).join('')+'</div>')
 $('#info').onclick=()=>show(`<h2>Nguồn và cách đọc</h2>
-<p>124 đơn vị, gồm 35 phường và 89 xã theo <a href="https://github.com/webgis-vinhlong/webgis-vinhlong.github.io">WebGIS Vĩnh Long 2026</a>. Dữ liệu tham khảo, không dùng xác lập địa giới pháp lý.</p>
+<p>Năm 2025 có 105 xã và 19 phường. Mẫu 2026 dùng 89 xã và 35 phường theo đề án, chưa xác minh ngày hiệu lực. <a href="data/dvhc-2025-2026.csv" download>Tải bảng đối chiếu 124 đơn vị</a>. Nguồn ranh giới từ <a href="https://github.com/webgis-vinhlong/webgis-vinhlong.github.io">WebGIS Vĩnh Long 2026</a>. Dữ liệu tham khảo, không dùng xác lập địa giới pháp lý.</p>
 <p>72 lớp trích từ <a href="https://github.com/webgis-vinhlong/layer">Layer Atlas</a> ngày 20/07/2026, nguồn <a href="https://hatang.vinhlong.gov.vn/map-vinh-long">Cổng hạ tầng tỉnh</a>. Một số lớp chỉ phủ một phần tỉnh. 0 nghĩa là chưa ghi nhận trong tệp. Tên và địa chỉ có thể theo địa giới cũ.</p>
 <p>Điểm tính theo xã chứa tọa độ. Đường và vùng tính một lần theo đỉnh đầu tiên, không thống kê toàn bộ xã giao cắt. Đối tượng ngoài ranh vẫn xuất hiện ở chế độ vị trí.</p>
 <p>Độ phủ dừa theo <a href="https://github.com/cryptofundsasia-code/cocomap">CocoMap</a> ngày 24/12/2026. Mỗi kỳ độc lập. Bản đồ dùng WGS 84, hiển thị Web Mercator EPSG:3857. Lưới kinh vĩ tính bằng độ.</p>`)
@@ -85,7 +85,7 @@ let points=false,sorted=[],filtered=[],isCoco=false,records=[]
 const value=w=>fmt(w.total)+(isCoco?'%':'')
 function detail(w,pos){
  const box=document.createElement('div')
- box.innerHTML=`<b>${w.name}</b> · ${w.id}<br>${fmt(w.area)} km² · ${fmt(w.pop)} người<hr>${layers[layer.value].name} · <b>${value(w)}</b>`
+ box.innerHTML=`<b>${w.name}</b> · ${w.id}${w.change2026==="unchanged"?"":"<br>2025 · "+w.name2025}<br>${fmt(w.area)} km² · ${fmt(w.pop)} người<hr>${layers[layer.value].name} · <b>${value(w)}</b>`
  if(isCoco)box.append(document.createElement('br'),`${period.value} · ${fmt(coconut[period.value][w.id][1])} ha`)
  else if(w.total){
  const s=document.createElement('select')
@@ -105,7 +105,8 @@ function detail(w,pos){
 function list(){
  const norm=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('đ','d')
  const q=norm($('#search').value.trim())
- filtered=sorted.filter(w=>norm(`${w.name} ${w.id} ${w.old}`).includes(q))
+ filtered=sorted.filter(w=>norm(`${w.name} ${w.name2025} ${w.id} ${w.old} ${w.merger2025}`).includes(q))
+ filtered.sort((a,b)=>Number(norm(b.name2025)===q)-Number(norm(a.name2025)===q))
  $('#count').textContent=filtered.length+' xã, phường'
  $('#list').replaceChildren(...filtered.map(w=>{
  const btn=document.createElement('button')

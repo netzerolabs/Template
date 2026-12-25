@@ -32,6 +32,14 @@ for(const t of themes){
  assert.equal(theme.slug,location.hash.slice(1))
  assert.equal(byId.size,124)
  assert.equal(wards.filter(w=>w.name.startsWith('Phường')).length,35)
+ assert.equal(wards.filter(w=>w.name2025.startsWith('Phường ')).length,19)
+ assert.equal(wards.filter(w=>w.name2025.startsWith('Xã ')).length,105)
+ assert.equal(wards.filter(w=>w.name.startsWith('Xã ')).length,89)
+ assert.equal(wards.filter(w=>w.change2026==='promoted').length,15)
+ assert.equal(wards.filter(w=>w.change2026==='renamed').length,1)
+ for(const w of wards.filter(w=>w.change2026!=='unchanged')){
+  $('#search').value=w.name2025;list();assert.equal(filtered[0].id,w.id)
+ }
  for(const id of theme.ids){
   layer.value=String(id);load();tested.add(id)
   assert.equal(filtered.length,124)
