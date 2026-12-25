@@ -1,7 +1,7 @@
 
 const $=q=>document.querySelector(q), fmt=n=>n.toLocaleString('vi-VN',{maximumFractionDigits:2})
 const colors=['#096a8a','#087458','#a54e12','#2157a2','#7144a1','#ad3559']
-const theme=themes.find(t=>t.slug===location.hash.slice(1))||themes[0], accent=colors[theme.color]
+const theme=themes.find(t=>t.slug===location.hash.slice(1))||themes.find(t=>t.slug===document.documentElement.dataset?.theme)||themes[0], accent=colors[theme.color]
 window.onhashchange=()=>location.reload()
 document.body.style.setProperty('--accent',accent)
 $('main').className=theme.layout
@@ -12,7 +12,7 @@ $('#task').textContent=theme.task
 const dialog=$('dialog')
 function show(html){$('#content').innerHTML=html;dialog.showModal()}
 $('#close').onclick=()=>dialog.close()
-$('#gallery').onclick=()=>show('<h2>30 bản đồ Vĩnh Long</h2><div class="tiles">'+themes.map((t,i)=>`<a href="#${t.slug}" onclick="document.querySelector('dialog').close()" style="--ink:${colors[t.color]}">${i+1}. ${t.title}<span>${t.task}</span></a>`).join('')+'</div>')
+$('#gallery').onclick=()=>show('<h2>30 bản đồ Vĩnh Long</h2><p><a href="gallery.html#${theme.slug}">Sao chép HTML, CSS và prompt của mẫu này →</a></p><div class="tiles">'+themes.map((t,i)=>`<a href="#${t.slug}" onclick="document.querySelector('dialog').close()" style="--ink:${colors[t.color]}">${i+1}. ${t.title}<span>${t.task}</span></a>`).join('')+'</div>')
 $('#info').onclick=()=>show(`<h2>Nguồn và cách đọc</h2>
 <p>124 đơn vị, gồm 35 phường và 89 xã theo <a href="https://github.com/webgis-vinhlong/webgis-vinhlong.github.io">WebGIS Vĩnh Long 2026</a>. Dữ liệu tham khảo, không dùng xác lập địa giới pháp lý.</p>
 <p>72 lớp trích từ <a href="https://github.com/webgis-vinhlong/layer">Layer Atlas</a> ngày 20/07/2026, nguồn <a href="https://hatang.vinhlong.gov.vn/map-vinh-long">Cổng hạ tầng tỉnh</a>. Một số lớp chỉ phủ một phần tỉnh. 0 nghĩa là chưa ghi nhận trong tệp. Tên và địa chỉ có thể theo địa giới cũ.</p>

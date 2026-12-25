@@ -1,6 +1,45 @@
-# Vĩnh Long · Atlas 30 chuyên ngành
+# Vĩnh Long · 30 mẫu WebGIS
 
-Giải nén và mở **index.html** bằng trình duyệt hiện đại. Chọn **30 mẫu bản đồ** để đổi ngành. Có thể chạy ngoại tuyến. Nếu đưa lên máy chủ tĩnh, giữ nguyên cấu trúc thư mục. Mỗi mẫu có một địa chỉ riêng, ví dụ `index.html#nong-nghiep`.
+**[Tải bộ mẫu ZIP](https://github.com/netzerolabs/Template/archive/refs/heads/main.zip)** · Giải nén rồi mở **index.html**. Tìm ngành, chọn **Mã & prompt** để sao chép hoặc tải tệp. Chọn **Mở bản đồ** để sử dụng.
+
+Trên GitHub, nhấn tên ngành trong bảng để sao chép từng khối mã hoặc prompt. Khi dùng với ChatGPT, đính kèm ZIP nếu ChatGPT không đọc được kho. HTML + CSS gộp vẫn cần thư viện, dữ liệu và JavaScript chung trong thư mục gốc.
+
+| STT | HTML, CSS và prompt | Chức năng |
+|---|---|---|
+| 1 | [Giáo dục](mau/giao-duc.md) | Tra cứu trường học theo cấp học |
+| 2 | [Du lịch](mau/du-lich.md) | Khám phá di tích, chùa và điểm văn hóa |
+| 3 | [Công thương](mau/cong-thuong.md) | Khảo sát mạng lưới chợ và phân phối |
+| 4 | [Khu công nghiệp](mau/khu-cong-nghiep.md) | Đối chiếu khu kinh tế và cơ sở công nghiệp |
+| 5 | [Khoa học](mau/khoa-hoc.md) | Tìm tổ chức nghiên cứu và đổi mới |
+| 6 | [Công nghệ](mau/cong-nghe.md) | Tra cứu doanh nghiệp số và hạ tầng 5G |
+| 7 | [Nông nghiệp](mau/nong-nghiep.md) | So sánh độ phủ dừa qua từng kỳ |
+| 8 | [Môi trường](mau/moi-truong.md) | Khảo sát vị trí sạt lở và tuyến kè |
+| 9 | [Tài chính](mau/tai-chinh.md) | Tra cứu tổ chức đấu giá và doanh nghiệp |
+| 10 | [Xây dựng](mau/xay-dung.md) | Tìm cơ sở vật liệu và hợp tác xã xây dựng |
+| 11 | [Y tế](mau/y-te.md) | Tìm cơ sở khám chữa bệnh và nhà thuốc |
+| 12 | [Trồng trọt](mau/trong-trot.md) | So sánh vùng trồng xuất khẩu và nội địa |
+| 13 | [Thủy sản](mau/thuy-san.md) | Tra cứu vùng nuôi và cơ sở giống |
+| 14 | [Thú y](mau/thu-y.md) | Khảo sát điểm giết mổ và thu gom động vật |
+| 15 | [Thủy lợi](mau/thuy-loi.md) | Theo dõi mạng kênh, cống và trạm bơm |
+| 16 | [Nước sạch](mau/nuoc-sach.md) | Tra cứu trạm cấp nước và công trình thu |
+| 17 | [Giao thông](mau/giao-thong.md) | Tìm bến xe, bến phà và tỉnh lộ |
+| 18 | [Cầu đường](mau/cau-duong.md) | Kiểm kê cầu trên đường tỉnh và đường xã |
+| 19 | [Hành chính công](mau/hanh-chinh.md) | Tìm trung tâm phục vụ hành chính công |
+| 20 | [Tư pháp](mau/tu-phap.md) | Tra cứu mạng lưới công chứng và đấu giá |
+| 21 | [Tôn giáo](mau/ton-giao.md) | Khám phá cơ sở tôn giáo theo địa bàn |
+| 22 | [Văn hóa](mau/van-hoa.md) | Tìm thiết chế văn hóa và di tích |
+| 23 | [Khí tượng thủy văn](mau/khi-tuong.md) | Định vị mạng trạm quan trắc |
+| 24 | [Phòng chống thiên tai](mau/phong-chong-thien-tai.md) | Rà soát đê, kè và điểm sạt lở |
+| 25 | [Bưu chính](mau/buu-chinh.md) | Khảo sát bưu cục và điểm phục vụ |
+| 26 | [An toàn thực phẩm](mau/an-toan-thuc-pham.md) | Tra cứu cơ sở thực phẩm và chợ |
+| 27 | [Quy hoạch giáo dục](mau/quy-hoach-giao-duc.md) | Đối chiếu trường quy hoạch và hiện hữu |
+| 28 | [Năng lượng](mau/nang-luong.md) | Tìm điểm kinh doanh xăng dầu và khí |
+| 29 | [Chăn nuôi](mau/chan-nuoi.md) | Khảo sát cơ sở nuôi bò, gà, vịt và dê |
+| 30 | [Vật tư nông nghiệp](mau/vat-tu.md) | Tìm cơ sở phân bón và bảo vệ thực vật |
+
+## Cập nhật thư viện
+
+Sửa mẫu nguồn rồi chạy `node build.cjs` để tạo lại sources.js, các trang mau/ và bảng này. Chạy `node check.cjs` để kiểm tra lõi GIS. Giữ các liên kết index.html#tên-mẫu khi chia sẻ bản đồ.
 
 ## Sử dụng
 
@@ -22,38 +61,3 @@ Giải nén và mở **index.html** bằng trình duyệt hiện đại. Chọn 
 ## Kiểm tra
 
 Chạy `node check.cjs` từ thư mục gốc với Node.js 22 trở lên. Kiểm tra Leaflet bằng DOM mô phỏng, cấu hình, gán địa bàn, kỳ dừa và tìm mã. Không kiểm tra hiển thị pixel.
-
-## Danh mục
-
-| STT | Mẫu | Đường dẫn | Mã lớp |
-| --- | --- | --- | --- |
-1 | Giáo dục | index.html#giao-duc | 312, 311, 313, 316, 315
-2 | Du lịch | index.html#du-lich | 344, 337, 341, 350
-3 | Công thương | index.html#cong-thuong | 355, 349, 347, 348
-4 | Khu công nghiệp | index.html#khu-cong-nghiep | 307, 286, 288
-5 | Khoa học | index.html#khoa-hoc | 308, 369, 315
-6 | Công nghệ | index.html#cong-nghe | 369, 179, 308
-7 | Nông nghiệp | index.html#nong-nghiep | 0, 267, 268, 303
-8 | Môi trường | index.html#moi-truong | 247, 250, 260
-9 | Tài chính | index.html#tai-chinh | 335, 288, 336
-10 | Xây dựng | index.html#xay-dung | 352, 287, 154
-11 | Y tế | index.html#y-te | 340, 327
-12 | Trồng trọt | index.html#trong-trot | 268, 267, 303, 290, 291, 289
-13 | Thủy sản | index.html#thuy-san | 274, 277, 276, 278, 273, 285
-14 | Thú y | index.html#thu-y | 31, 298, 219, 86
-15 | Thủy lợi | index.html#thuy-loi | 249, 261, 248, 253, 252
-16 | Nước sạch | index.html#nuoc-sach | 243, 245, 254, 257
-17 | Giao thông | index.html#giao-thong | 356, 350, 156
-18 | Cầu đường | index.html#cau-duong | 154, 158, 156
-19 | Hành chính công | index.html#hanh-chinh | 342
-20 | Tư pháp | index.html#tu-phap | 336, 335
-21 | Tôn giáo | index.html#ton-giao | 358, 360, 337
-22 | Văn hóa | index.html#van-hoa | 341, 344
-23 | Khí tượng thủy văn | index.html#khi-tuong | 260, 248
-24 | Phòng chống thiên tai | index.html#phong-chong-thien-tai | 251, 250, 247
-25 | Bưu chính | index.html#buu-chinh | 368, 167, 371, 7
-26 | An toàn thực phẩm | index.html#an-toan-thuc-pham | 353, 355, 31
-27 | Quy hoạch giáo dục | index.html#quy-hoach-giao-duc | 318, 321, 312, 316
-28 | Năng lượng | index.html#nang-luong | 347, 348
-29 | Chăn nuôi | index.html#chan-nuoi | 219, 86, 305, 304
-30 | Vật tư nông nghiệp | index.html#vat-tu | 262, 263, 289, 291

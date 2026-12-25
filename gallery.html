@@ -1,0 +1,21 @@
+<!doctype html><html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vĩnh Long · Thư viện 30 mẫu WebGIS</title>
+<link rel="stylesheet" href="gallery.css"></head><body>
+<header><div><b>Vĩnh Long</b>　/　WebGIS</div><a href="https://github.com/netzerolabs/Template">GitHub ↗</a></header>
+<main>
+<div class="hero"><div><small>THƯ VIỆN GIAO DIỆN</small>
+<h1>30 mẫu bản đồ Vĩnh Long</h1>
+<p>Chọn ngành để mở bản đồ hoặc lấy mã và prompt cho ChatGPT.</p></div>
+<label>Tìm theo ngành hoặc lớp dữ liệu<input type="search" placeholder="Ví dụ: trường học, dừa, 312…" id="query"></label></div>
+<div id="results" role="status"></div><section id="cards"></section>
+</main>
+<dialog aria-labelledby="title"><button id="close" aria-label="Đóng">×</button>
+<small id="code"></small><h2 id="title"></h2><p id="desc"></p>
+<nav id="formats"></nav>
+<textarea readonly spellcheck="false" aria-label="Nội dung để sao chép"></textarea>
+<p id="hint"></p>
+<footer><button id="copy">Sao chép</button><button id="save">Tải tệp</button><a id="open">Mở bản đồ ↗</a></footer>
+<div id="status" role="status"></div></dialog>
+<script src="themes.js"></script><script src="data/admin.js"></script><script src="data/layers.js"></script><script src="data/coconut.js"></script>
+<script src="sources.js"></script><script src="snippets.js"></script><script src="gallery.js"></script></body></html>
